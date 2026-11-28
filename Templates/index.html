@@ -10,7 +10,7 @@
 <body class="bg-blue-200">
     <div class="max-w-xl mx-auto bg-blue-200 text-white p-1">
 
-        
+
         <h1 class="font-bold text-shadow-lg text-xl underline text-blue-500">Painel de controlo</h1>
 
         <div class="grid grid-cols-3 gap-3 my-4">
@@ -25,7 +25,12 @@
                 </p>
             </div>
             <div class="bg-blue-500 rounded p-2"><h2 class="text-lg font-semibold">Dispositivos Ativos </h2>
-                <p>{{led_status}}
+                <p> LED está
+                    {% if led_status %}
+                    <span>🔛</span>
+                    {% else %}
+                    <span>📴</span>
+                    {% endif %}
                 </p></div>
             <div class="bg-blue-500 rounded p-2">Elemento 4</div>
             <div class="bg-blue-500 rounded p-2">Elemento 5</div>
