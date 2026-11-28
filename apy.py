@@ -33,7 +33,7 @@ def led_page(status):
     else:
         return "ERROR", 404
 
-app.run(debug=True, host='0.0.0.0', port=8084, user_reloader=False)
+app.run(debug=True, host='0.0.0.0', port=8084, use_reloader=False)
 
 
    
