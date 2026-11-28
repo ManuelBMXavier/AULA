@@ -15,7 +15,7 @@ def index():
     curiosidades = ["gosto de futebol","gosto de piza"]
 
     return render_template("index.html",
-                           led_status=led.os_lit,
+                           led_status=led.is_lit,
                            curiosidade=random.choice(curiosidades)
                            ,visitas = visitas)
 
