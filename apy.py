@@ -27,7 +27,7 @@ def led_page(status):
     if status == "on":
         led.on()
         return "ON!"
-    elif status == "on":
+    elif status == "off":
         led.off()
         return "OFF"
     else:
