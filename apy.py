@@ -1,5 +1,8 @@
 from flask import Flask,render_template
+from gpiozero import LED
 import random
+
+led = LED(19)
 
 app = Flask(__name__)
 
@@ -12,6 +15,25 @@ def index():
     curiosidades = ["gosto de futebol","gosto de piza"]
 
     return render_template("index.html",
-                           curiosidade=random.choice(curiosidades),visitas = visitas)
-app.run(debug=True, host='0.0.0.0', port=8084)
+                           led_status=led.os_lit,
+                           curiosidade=random.choice(curiosidades)
+                           ,visitas = visitas)
 
+@app.route ('/led/<string:status>')
+def led_page(status):
+
+    global led
+
+    if status == "on":
+        led.on()
+        return "ON!"
+    elif status == "on":
+        led.off()
+        return "OFF"
+    else:
+        return "ERROR", 404
+
+app.run(debug=True, host='0.0.0.0', port=8084, user_reloader=False)
+
+
+   
