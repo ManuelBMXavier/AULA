@@ -33,6 +33,11 @@ def led_page(status):
     else:
         return "ERROR", 404
 
+@app.route ('/admin')
+def admin():
+        return render_template("admin.html")
+
+
 app.run(debug=True, host='0.0.0.0', port=8084, use_reloader=False)
 
 
