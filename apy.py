@@ -1,4 +1,4 @@
-from flask import Flask,render_template, redirect
+from flask import Flask,render_template, redirect, request, session
 from gpiozero import LED
 import random
 
@@ -33,12 +33,20 @@ def led_page(status):
     else:
         return "ERROR", 404
 
-@app.route ('/admin')
-def admin():
-        return render_template("admin.html")
+@app.route ("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        return request.form["username"]
+        return render_template("login.html")
 
+@app.route("/admin")
+def admin():
+    if not session.get("logged_in"):
+        return redirect("/login")
+    return render_template("admin.html")
 
 app.run(debug=True, host='0.0.0.0', port=8084, use_reloader=False)
 
 
-   
+
+
