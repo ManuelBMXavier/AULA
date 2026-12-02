@@ -33,6 +33,8 @@ def led_page(status):
     else:
         return "ERROR", 404
 
+
+    
 @app.route ("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
@@ -45,6 +47,8 @@ def admin():
     if not session.get("logged_in"):
         return redirect("/login")
     return render_template("admin.html")
+
+
 
 app.run(debug=True, host='0.0.0.0', port=8084, use_reloader=False)
 
