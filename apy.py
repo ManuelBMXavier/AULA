@@ -1,3 +1,5 @@
+from dbm import sqlite3
+
 from flask import Flask,render_template, redirect, request, session
 from gpiozero import LED
 import random
@@ -38,8 +40,20 @@ def led_page(status):
 @app.route ("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        return request.form["name"]
-    
+        login = request.form["name"]
+        password = request.form["password"]
+
+        connection = sqlite3.connect("db.sqlite")
+        cursor = connection.cursor()
+
+        command = "SELECT * FROM users WHERE name=? AND password=?"
+        data = (login, password)
+
+        cursor.execute(command, data)
+        user = cursor.fetchone()
+
+        connection.close()
+      
     return render_template("login.html")
 
 @app.route("/admin")
