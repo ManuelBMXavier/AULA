@@ -53,6 +53,11 @@ def login():
         user = cursor.fetchone()
 
         connection.close()
+
+        if user:
+            session["login"] = login
+            return redirect("/")
+        return "Usuário ou senha inválidos"
       
     return render_template("login.html")
 
