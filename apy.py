@@ -36,7 +36,7 @@ def led_page(status):
 @app.route ("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        return request.form["username"]
+        return request.form["name"]
         return render_template("login.html")
 
 @app.route("/admin")
