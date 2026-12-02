@@ -1,5 +1,5 @@
 from dbm import sqlite3
-
+connection = sqlite3.connect("db.sqlite")
 from flask import Flask,render_template, redirect, request, session
 from gpiozero import LED
 import random
