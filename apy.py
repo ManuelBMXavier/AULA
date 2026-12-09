@@ -4,6 +4,7 @@ from gpiozero import LED
 import random
 
 led = LED(19)
+leds = LED(2)
 
 app = Flask(__name__)
 
@@ -36,6 +37,13 @@ def led_page(status):
     else:
         return "ERROR", 404
 
+@app.route("/<estado>")
+def controlo(estado):
+    if estado == "on":
+        leds.on()
+        return "LED Ligado"
+    leds.off()
+    return "LED Desligado"
 
     
 @app.route ("/login", methods=["GET", "POST"])
