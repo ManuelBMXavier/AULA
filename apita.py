@@ -5,6 +5,6 @@ led = LED(2)
 
 while True:
     led.on()
-    sleep(0.5)
+    sleep(0.1)
     led.off()
-    sleep(0.5)
+    sleep(0.1)
