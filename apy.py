@@ -37,13 +37,19 @@ def led_page(status):
     else:
         return "ERROR", 404
 
-@app.route("/<estado>")
-def controlo(estado):
-    if estado == "on":
+@app.route('/leds/<string:status>')
+def leds_page(stautus):
+    global leds
+
+    if status == "on":
         leds.on()
-        return "LED Ligado"
-    leds.off()
-    return "LED Desligado"
+        return redirect ("/")
+    elif status == "off":
+        leds.off()
+        return redirect ("/")
+    else:
+        return "ERROR", 404
+
 
     
 @app.route ("/login", methods=["GET", "POST"])
@@ -67,7 +73,7 @@ def login():
             session["login"] = login
             return redirect("/")
         return "Usuário ou senha inválidos"
-      
+      er
     return render_template("login.html")
 
 @app.route("/admin")
@@ -77,4 +83,4 @@ def admin():
     return render_template("admin.html")
 
 
-app.run(debug=True, host='0.0.0.0', port=8084, use_reloader=False)
+app.run(debug=True, host='0.0.0.0', port=8084, use_reload=False)
