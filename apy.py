@@ -73,10 +73,4 @@ def admin():
 
 
 
-<<<<<<< HEAD
 app.run(debug=True, host='0.0.0.0', port=8084, use_reloader=False)
-=======
-
-
-
->>>>>>> d358ecbd9a69b3c0f6fc3fbecc8a3ef5f707abf4
