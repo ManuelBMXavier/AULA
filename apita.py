@@ -1,6 +1,10 @@
 from gpiozero import LED
-from signal import pause
+from time import sleep
 
 led = LED(2)
-led.blink()
-pause()
+
+while True:
+    led.on()
+    sleep(5)
+    led.off()
+    sleep(5)
