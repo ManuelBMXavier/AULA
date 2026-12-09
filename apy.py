@@ -1,4 +1,6 @@
-from flask import Flask,render_template, redirect
+from dbm import sqlite3
+connection = sqlite3.connect("db.sqlite")
+from flask import Flask,render_template, redirect, request, session
 from gpiozero import LED
 import random
 
@@ -33,12 +35,38 @@ def led_page(status):
     else:
         return "ERROR", 404
 
-@app.route ('/admin')
+
+    
+@app.route ("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        login = request.form["name"]
+        password = request.form["password"]
+
+        connection = sqlite3.connect("db.sqlite")
+        cursor = connection.cursor()
+
+        command = "SELECT * FROM users WHERE name=? AND password=?"
+        data = (login, password)
+
+        cursor.execute(command, data)
+        user = cursor.fetchone()
+
+        connection.close()
+
+        if user:
+            session["login"] = login
+            return redirect("/")
+        return "Usuário ou senha inválidos"
+      
+    return render_template("login.html")
+
+@app.route("/admin")
 def admin():
-        return render_template("admin.html")
+    if not session.get("logged_in"):
+        return redirect("/login")
+    return render_template("admin.html")
+
 
 
 app.run(debug=True, host='0.0.0.0', port=8084, use_reloader=False)
-
-
-   
