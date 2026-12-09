@@ -1,5 +1,4 @@
 from dbm import sqlite3
-connection = sqlite3.connect("db.sqlite")
 from flask import Flask,render_template, redirect, request, session
 from gpiozero import LED
 import random
@@ -7,6 +6,8 @@ import random
 led = LED(19)
 
 app = Flask(__name__)
+
+connection = sqlite3.connect("db.sqlite")
 
 visitas=0
 
@@ -66,11 +67,6 @@ def admin():
     if not session.get("logged_in"):
         return redirect("/login")
     return render_template("admin.html")
-<<<<<<< HEAD
-=======
-
->>>>>>> d358ecbd9a69b3c0f6fc3fbecc8a3ef5f707abf4
-
 
 
 app.run(debug=True, host='0.0.0.0', port=8084, use_reloader=False)
